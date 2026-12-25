@@ -403,11 +403,11 @@ egg('duck','Con vit',(x,y)=>{quack();say1(x,y-30,'quac');pop(x,y,14,'e');const d
 let qt=0;$('quay').onclick=()=>{if(qt)return;if(!timer)play(true);first=false;sp=.17;const s=$('stage');s.classList.add('goofy');rain('e');cannon();say1(vw/2,vh*.3,'quay len nhu oi',vw<620?32:46);quack();
 let n=0;qt=setInterval(()=>{n++;$('app').className='t'+(th+n)%4;if(n%2)boing();else quack();if(n%3===0){rain('e');cannon()}say1(R(vw*.15,vw*.85),R(vh*.2,vh*.7),TXT[n%TXT.length],R(24,40));if(n>=9){clearInterval(qt);qt=0;sp=.3;s.classList.remove('goofy');$('app').className=th?'t'+th:'';say1(vw/2,vh*.4,'met xiu')}},850)};
 os.forEach(o=>o.addEventListener('click',boing));
-// Hen gio lo dien: 0h ngay 25/12/2026 theo dong ho may nguoi xem (thang 11 = thang 12). Them #thu vao cuoi link de xem truoc.
-const OPEN_AT=new Date(2026,11,25,0,0,0).getTime();
+// Hen gio lo dien: 0h ngay 25/12/2026 gio Washington DC va Georgia (EST, UTC-5). Them #thu vao cuoi link de xem truoc.
+const OPEN_AT=Date.parse('2026-12-25T00:00:00-05:00');
 let locked=location.hash!=='#thu'&&Date.now()<OPEN_AT,left=-1,nag=0;
 const NAG=['chua toi gio dau be oi','tu tu nao','hong duoc nhin len','0h moi duoc mo co ma','cham nua la qua khoc do'];
-const lockUI=()=>{$('dim').classList.toggle('lock',locked);$('intro').classList.toggle('locked',locked);$('cd').hidden=!locked;$('scene').style.visibility=locked?'hidden':'';$('hi').textContent=locked?'Doi xiu nha Nhu oi':'Nhu oi, co qua ne';$('hint').textContent=locked?'0h dem Giang sinh cay thong se lo dien':'cham hop qua di, nho bat loa nha'};
+const lockUI=()=>{$('dim').classList.toggle('lock',locked);$('intro').classList.toggle('locked',locked);$('cd').hidden=!locked;$('scene').style.visibility=locked?'hidden':'';$('hi').textContent=locked?'Doi xiu nha Nhu oi':'Nhu oi, co qua ne';$('hint').textContent=locked?'0h dem nay gio DC va Georgia, cay thong se lo dien':'cham hop qua di, nho bat loa nha'};
 const tickCd=()=>{const s=Math.max(0,Math.ceil((OPEN_AT-Date.now())/1000));if(s===left)return;left=s;
 if(s<=0){clearInterval(cdT);locked=false;lockUI();$('hi').textContent='Giang xinh toi rui';cannon();rain('h');setTimeout(()=>{if(!$('intro').classList.contains('go'))reveal()},2600);return}
 const p=n=>String(n).padStart(2,'0');$('ch').textContent=p(Math.floor(s/3600));$('cm').textContent=p(Math.floor(s/60)%60);$('cs').textContent=p(s%60);
