@@ -77,7 +77,7 @@ button:focus-visible{outline:3px solid #ffd447;outline-offset:3px}
 #duo{display:block;width:min(400px,88vw,47vh);margin:4px auto -6px;overflow:visible}
 #dim{transition:background 1s}#dim.lock{background:linear-gradient(#ff62ad,#ff9fcd 55%,#ffe0ef)}
 #cd{display:flex;justify-content:center;gap:8px;margin:12px 0 0}#cd[hidden]{display:none}#cd div{background:#4f2114;border-radius:16px;padding:9px 0 5px;width:78px;font-size:15px;line-height:1.2;box-shadow:0 4px 0 #2e1109}#cd b{display:block;font-size:38px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
-.locked h2{-webkit-text-stroke:8px #4f2114;paint-order:stroke fill;text-shadow:none!important}.locked #hint{color:#4f2114}.locked #box{width:min(104px,13vh)!important}.locked #duo{width:min(360px,80vw,40vh)}
+.locked h2{-webkit-text-stroke:8px #4f2114;paint-order:stroke fill;text-shadow:none!important}.locked #hint{color:#4f2114}.locked #box{width:min(104px,13vh)!important}.locked #duo.none~#box{width:min(230px,56vw,30vh)!important}.locked #duo{width:min(360px,80vw,40vh)}
 #cd.hot div{animation:tick 1s ease-out infinite}@keyframes tick{0%{transform:scale(1.25) rotate(-3deg)}40%{transform:none}}
 #duo.none{display:none}#duo.none~#box{width:min(270px,66vw)}
 #hl{animation:hl 1.9s cubic-bezier(.3,1.5,.5,1) both}#hr{animation:hr 1.9s cubic-bezier(.3,1.5,.5,1) both}
@@ -187,7 +187,7 @@ h1 span:nth-child(even),#msg span:nth-child(even){animation-delay:-1s}
 <nav><button class="go" id="next">Mo loi chuc</button><button id="quay">Quay di</button><button id="shake">Rung cay</button><button id="music" aria-pressed="false">Bat nhac</button><button id="lan">Den troi</button><button id="storm">Bao tuyet</button><button id="sky">Doi mau</button></nav>
 </div>
 <div id="dim"></div>
-<div class="veil" id="intro"><div><h2 id="hi">Nhu oi, co qua ne</h2><svg id="duo" viewBox="-20 -36 440 384" role="img" aria-label="Trai tim doi ghep tu hai anh">
+<div class="veil" id="intro"><div><h2 id="hi">Nhu oi, co qua ne</h2><svg id="duo" class="none" viewBox="-20 -36 440 384" role="img" aria-label="Trai tim doi ghep tu hai anh">
 <defs><clipPath id="kl"><path d="M200-60V332C60 240 14 180 14 112V-60z"/></clipPath><clipPath id="kr"><path d="M200-60V332C340 240 386 180 386 112V-60z"/></clipPath></defs>
 <g id="beat"><g id="hl"><path d="M200 332C60 240 14 180 14 112 14 52 58 20 104 20 148 20 184 46 200 82z" fill="#ff4fa3" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><g clip-path="url(#kl)"><g class="pic p1"><image href="to.webp" x="-14" y="-14" width="262" height="342"/></g></g></g>
 <g id="hr"><path d="M200 332C60 240 14 180 14 112 14 52 58 20 104 20 148 20 184 46 200 82z" transform="matrix(-1 0 0 1 400 0)" fill="#7a3b22" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><g clip-path="url(#kr)"><g class="pic p2"><image href="nhu.webp" x="176" y="-22" width="232" height="365"/></g></g></g></g>
@@ -370,9 +370,12 @@ egg('gifts','Dong qua duoi goc cay',(x,y)=>{pop(x,y,46);chime([659,880,1319])});
 egg('top','Ngoi sao tren dinh cay',(x,y)=>{pop(x,y,60,'s');const s=$('stage');s.classList.add('party');setTimeout(()=>s.classList.remove('party'),2600);chime([1047,1319,1568,2093])});
 if(!calm&&matchMedia('(pointer:fine)').matches)$('app').addEventListener('pointermove',e=>{const u=e.clientX/innerWidth-.5,v=e.clientY/innerHeight-.5;$('far').style.transform=`translate(${-u*16}px,${-v*8}px)`;$('near').style.transform=`translate(${-u*44}px,0)`});
 $('scene').inert=true;$('stage').classList.add('off');
-const duo=$('duo');for(const m of duo.querySelectorAll('image'))m.addEventListener('error',()=>duo.classList.add('none'));
+const duo=$('duo');
+// Chi hien trai tim khi ca hai anh tai xong; thieu anh thi an luon
+Promise.all([...duo.querySelectorAll('image')].map(m=>new Promise((ok,no)=>{const i=new Image();i.onload=ok;i.onerror=no;i.src=m.getAttribute('href')}))).then(()=>{duo.classList.remove('none');if(!calm)setTimeout(joined,1900)}).catch(()=>{});
 const kiss=()=>{if($('intro').hidden||$('intro').classList.contains('go')||duo.classList.contains('none')||document.hidden)return;const b=duo.getBoundingClientRect(),c=cv.getBoundingClientRect(),x=b.left-c.left+b.width*.83,y=b.top-c.top+b.height*.17;pop(x,y,16,'h');ring(x,y,70,'#ff9cc4');say1(x,y-14,['chut','moa','iu nhu'][Math.random()*3|0],24)};
-if(!calm){setTimeout(()=>{if($('intro').classList.contains('go')||duo.classList.contains('none'))return;const[x,y]=at(duo);pop(x,y,60,'h');ring(x,y,230)},1900);$('lips').addEventListener('animationstart',()=>{setTimeout(kiss,2050)});$('lips').addEventListener('animationiteration',()=>setTimeout(kiss,2050))}
+const joined=()=>{if($('intro').hidden||$('intro').classList.contains('go'))return;const[x,y]=at(duo);pop(x,y,60,'h');ring(x,y,230)};
+if(!calm){$('lips').addEventListener('animationstart',()=>{setTimeout(kiss,2050)});$('lips').addEventListener('animationiteration',()=>setTimeout(kiss,2050))}
 else $('lips').style.display='none';
 const reveal=()=>{const v=$('intro');if(v.classList.contains('go'))return;v.classList.add('go');first=false;play(true);const[x,y]=at($('box'));pop(x,y,130);pop(x,y,40,'s');
 $('stage').classList.remove('off');$('dim').hidden=true;$('scene').inert=false;locate();
